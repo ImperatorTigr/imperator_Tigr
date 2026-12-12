@@ -1,0 +1,17 @@
+.container{
+
+    width:min(100% - 2rem,var(--container));
+
+    margin-inline:auto;
+
+}
+
+@media (max-width:480px){
+
+    .container{
+
+        width:min(100% - 1.5rem,var(--container));
+
+    }
+
+}
