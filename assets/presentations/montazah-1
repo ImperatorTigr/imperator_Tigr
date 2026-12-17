@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#143D59">
+  <title>Позитивные встречи в Монтаза 1 — СИЛА</title>
+  <style>
+    :root {
+      --navy: #143D59;
+      --teal: #2D6A73;
+      --gold: #D4A017;
+      --paper: #F7F8F5;
+      --white: #FFFFFF;
+      --ink: #1D1D1D;
+      --muted: #64747b;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: #0d293b;
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      overflow: hidden;
+    }
+    .deck {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background:
+        radial-gradient(ellipse at 15% 12%, rgba(45,106,115,.38), transparent 38%),
+        radial-gradient(ellipse at 90% 90%, rgba(212,160,23,.12), transparent 35%),
+        #0d293b;
+    }
+    .slide {
+      display: none;
+      position: relative;
+      width: min(1100px, 100%);
+      height: min(720px, calc(100svh - 44px));
+      min-height: 480px;
+      overflow: hidden;
+      padding: clamp(30px, 6vw, 76px);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: 0 24px 80px rgba(0,0,0,.28);
+      flex-direction: column;
+      justify-content: center;
+      animation: appear .35s ease;
+    }
+    .slide.active { display: flex; }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .slide::after {
+      content: "";
+      position: absolute;
+      width: 250px; height: 250px;
+      right: -110px; bottom: -130px;
+      border: 1px solid rgba(45,106,115,.18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(45,106,115,.035), 0 0 0 50px rgba(45,106,115,.025);
+      pointer-events: none;
+    }
+    .eyebrow {
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 850px;
+      color: var(--navy);
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      margin-bottom: 24px;
+    }
+    h2 {
+      color: var(--navy);
+      font-size: clamp(30px, 4.4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -.03em;
+      margin-bottom: 28px;
+    }
+    h3 { color: var(--navy); font-size: 21px; margin-bottom: 10px; }
+    p, li {
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.55;
+    }
+    .lead { max-width: 850px; color: #34464d; font-size: clamp(20px, 2.5vw, 27px); line-height: 1.5; }
+    .gold { color: var(--gold); }
+    .accent-line { width: 76px; height: 5px; background: var(--gold); border-radius: 8px; margin: 4px 0 28px; }
+    .quote {
+      border-left: 4px solid var(--gold);
+      padding: 5px 0 5px 22px;
+      color: var(--teal);
+      font-size: clamp(21px, 2.7vw, 30px);
+      line-height: 1.4;
+      font-weight: 650;
+      max-width: 850px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .tile {
+      padding: 22px 24px;
+      border-radius: 15px;
+      background: white;
+      border: 1px solid rgba(20,61,89,.09);
+      box-shadow: 0 8px 22px rgba(20,61,89,.045);
+    }
+    .tile p { font-size: 17px; line-height: 1.45; margin: 0; color: #45545a; }
+    .number { color: var(--gold); font-weight: 800; font-size: 13px; letter-spacing: .12em; margin-bottom: 10px; }
+    ul { margin: 0; padding-left: 1.2em; }
+    li { padding-left: 7px; margin: 9px 0; }
+    li::marker { color: var(--gold); }
+    .pill {
+      display: inline-flex; align-items: center;
+      padding: 9px 14px; margin: 5px 7px 5px 0;
+      border-radius: 30px; background: rgba(45,106,115,.10);
+      color: var(--teal); font-size: 15px; font-weight: 700;
+    }
+    .big-number { font-size: clamp(58px, 10vw, 100px); line-height: 1; font-weight: 850; color: var(--gold); letter-spacing: -.06em; }
+    .center { text-align: center; align-items: center; }
+    .center .accent-line { margin-left: auto; margin-right: auto; }
+    .footer {
+      position: absolute; left: clamp(30px, 6vw, 76px); right: clamp(30px, 6vw, 76px); bottom: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      color: #87949a; font-size: 12px; letter-spacing: .04em;
+    }
+    .controls {
+      position: fixed; z-index: 5; left: 50%; bottom: 14px; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 12px; padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.14); border-radius: 30px;
+      background: rgba(8,28,41,.82); color: white; backdrop-filter: blur(10px);
+    }
+    .controls button {
+      width: 34px; height: 34px; border: 0; border-radius: 50%;
+      color: white; background: rgba(255,255,255,.12); font-size: 19px; cursor: pointer;
+    }
+    .controls button:hover { background: var(--teal); }
+    #counter { min-width: 48px; text-align: center; font-size: 12px; color: #e6edf0; }
+    .progress { position: fixed; z-index: 6; top: 0; left: 0; height: 3px; width: 0; background: var(--gold); transition: width .25s; }
+    .brand { color: var(--teal); font-weight: 850; letter-spacing: .14em; font-size: 13px; }
+    @media (max-width: 650px) {
+      .deck { padding: 10px; }
+      .slide { height: calc(100svh - 20px); min-height: 0; padding: 30px 25px 65px; border-radius: 16px; }
+      .grid { grid-template-columns: 1fr; gap: 10px; }
+      .tile { padding: 15px 17px; }
+      .tile p { font-size: 15px; }
+      p, li { font-size: 17px; }
+      .footer { bottom: 18px; }
+      .controls { bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <main class="deck" aria-label="Презентация: Позитивные встречи в Монтаза 1">
+    <section class="slide active center">
+      <div class="eyebrow">Живое общение · Настольные игры · Хорошая компания</div>
+      <h1>Позитивные встречи<br><span class="gold">в Монтаза 1</span></h1>
+      <div class="accent-line"></div>
+      <p class="lead">Играем, общаемся, смеёмся и наполняемся энергией. Просто потому, что нам вместе хорошо.</p>
+      <div class="footer"><span class="brand">СИЛА · СООБЩЕСТВО ИНТЕРЕСНЫХ ЛЮДЕЙ</span><span>01 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Мы снова встречаемся</div>
+      <h2>Слава богам, встречи <span class="gold">возобновились!</span></h2>
+      <div class="accent-line"></div>
+      <p class="lead">За простыми, но интересными настольными играми мы знакомимся, общаемся, смеёмся, радуемся и прекрасно проводим время.</p>
+      <p>И вот что удивительно: <strong>5-7 часов пролетают как 5-7 минут.</strong> Время будто исчезает, а после встречи хочется продолжения.</p>
+      <div class="footer"><span class="brand">СИЛА</span><span>02 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Кто мы</div>
+      <h2>Взрослые люди, которые <span class="gold">не разучились играть</span></h2>
+      <div class="grid">
+        <div class="tile"><div class="number">01 · ЗРЕЛОСТЬ</div><h3>Есть чем поделиться</h3><p>Мы достаточно взрослые и адекватные, чтобы делиться опытом и мудростью.</p></div>
+        <div class="tile"><div class="number">02 · ЛЁГКОСТЬ</div><h3>Игра остаётся с нами</h3><p>И при этом мы позволяем себе быть детьми: играть, шутить и радоваться моменту.</p></div>
+        <div class="tile"><div class="number">03 · ЭНЕРГИЯ</div><h3>Заряд на неделю</h3><p>После такой встречи уезжаешь с энергией, которой хватает надолго.</p></div>
+        <div class="tile"><div class="number">04 · ТРАДИЦИЯ</div><h3>Один особенный день</h3><p>Мы уже выбрали день для встреч и другие планы на него не строим. Это наш маленький закон.</p></div>
+      </div>
+      <div class="footer"><span class="brand">СИЛА</span><span>03 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Как всё устроено</div>
+      <h2>Играем. Кушаем. Пьём.<br><span class="gold">Снова играем.</span></h2>
+      <div class="accent-line"></div>
+      <p class="lead">Всё проходит в простой, непринуждённой форме - легко и комфортно для каждого.</p>
+      <div>
+        <span class="pill">Настольные игры</span>
+        <span class="pill">Общение</span>
+        <span class="pill">Еда и напитки</span>
+        <span class="pill">Юмор и радость</span>
+        <span class="pill">Никакого официоза</span>
+      </div>
+      <div class="footer"><span class="brand">СИЛА</span><span>04 / 09</span></div>
+    </section>
+
+    <section class="slide center">
+      <div class="eyebrow">Участие</div>
+      <div class="big-number">0 €</div>
+      <h2>Встречи <span class="gold">бесплатные</span></h2>
+      <div class="accent-line"></div>
+      <p class="lead">По крайней мере, сейчас - именно так.</p>
+      <p>Есть одно важное условие: каждый приносит то, что сам будет кушать и пить, <strong>плюс что-нибудь к общему столу.</strong></p>
+      <div class="footer"><span class="brand">СИЛА</span><span>05 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Проверено временем и географией</div>
+      <h2>Формат, который <span class="gold">путешествует с нами</span></h2>
+      <p class="lead">Это не эксперимент одного вечера. Такой формат уже прошёл проверку в нескольких странах.</p>
+      <div class="grid">
+        <div class="tile"><div class="number">СТАРТ</div><h3>Беларусь</h3><p>Здесь всё начиналось.</p></div>
+        <div class="tile"><div class="number">ПРОДОЛЖЕНИЕ</div><h3>Польша и Германия</h3><p>Встречи продолжились и стали традицией.</p></div>
+        <div class="tile" style="grid-column:1/-1"><div class="number">СЕГОДНЯ</div><h3>Египет · Монтаза 1</h3><p>Теперь этот формат успешно обосновался здесь. И мы хотим, чтобы наша компания росла.</p></div>
+      </div>
+      <div class="footer"><span class="brand">СИЛА</span><span>06 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Кого приглашаем</div>
+      <h2>Нам хочется, чтобы <span class="gold">нас стало больше</span></h2>
+      <div class="accent-line"></div>
+      <p class="lead">Мы приглашаем русскоговорящих людей, которым близки живое общение, настольные игры и доброжелательная атмосфера.</p>
+      <p>Не нужно быть знатоком игр или душой компании. Достаточно прийти с открытостью к людям и желанием хорошо провести время.</p>
+      <div class="footer"><span class="brand">СИЛА</span><span>07 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Наши договорённости</div>
+      <h2>Чтобы всем было <span class="gold">комфортно</span></h2>
+      <div class="grid">
+        <div class="tile"><div class="number">01 · ТЕМЫ-ТАБУ</div><h3>Без споров на острые темы</h3><p>Политика, религия и Ковид - темы, которые мы оставляем за пределами наших встреч.</p></div>
+        <div class="tile"><div class="number">02 · ФОРМАТ</div><h3>Без обязательств и официоза</h3><p>Участие добровольное, общение непринуждённое, каждый уважает личные границы другого.</p></div>
+      </div>
+      <div class="quote" style="margin-top:25px">У нас нет задачи кого-то переубедить. Есть задача - хорошо провести время вместе.</div>
+      <div class="footer"><span class="brand">СИЛА</span><span>08 / 09</span></div>
+    </section>
+
+    <section class="slide center">
+      <div class="eyebrow">До встречи за игровым столом!</div>
+      <h2>Наша общая задача</h2>
+      <div class="accent-line"></div>
+      <p class="lead">Круто провести время, наполниться энергией созидания и, возможно, стать чуточку лучше, чем были.</p>
+      <p class="quote" style="border:0;padding:0;text-align:center">Такая опция имеется. 🙂</p>
+      <h3 style="margin-top:30px">Приходите знакомиться и играть!</h3>
+      <div class="brand" style="margin-top:20px">СИЛА — СООБЩЕСТВО ИНТЕРЕСНЫХ ЛЮДЕЙ</div>
+	  <p style="margin-top: 20px; font-size: 18px;">
+  Для вступления в нашу группу пройди по ссылке:
+</p>
+<a href="https://t.me/+ciYGQd3FQ_czMzA6"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="display: inline-block; margin-top: 8px; padding: 12px 24px;
+          background: #2D6A73; color: #FFFFFF; text-decoration: none;
+          border-radius: 30px; font-weight: 700;">
+  СИЛа ШАРМа
+</a>
+      <div class="footer"><span class="brand">СИЛА</span><span>09 / 09</span></div>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Управление презентацией">
+    <button id="prev" aria-label="Предыдущий слайд">‹</button>
+    <span id="counter">1 / 9</span>
+    <button id="next" aria-label="Следующий слайд">›</button>
+  </nav>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const counter = document.getElementById('counter');
+      const progress = document.getElementById('progress');
+      let current = 0;
+      function show(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        progress.style.width = `${(current + 1) / slides.length * 100}%`;
+      }
+      document.getElementById('prev').addEventListener('click', () => show(current - 1));
+      document.getElementById('next').addEventListener('click', () => show(current + 1));
+      document.addEventListener('keydown', event => {
+        if (['ArrowRight', ' ', 'PageDown'].includes(event.key)) { event.preventDefault(); show(current + 1); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1);
+        if (event.key === 'Escape') document.querySelector('.controls').classList.toggle('hidden');
+      });
+      let touchX = null;
+      document.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, {passive:true});
+      document.addEventListener('touchend', e => {
+        if (touchX === null) return;
+        const delta = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(delta) > 55) show(current + (delta < 0 ? 1 : -1));
+        touchX = null;
+      }, {passive:true});
+      show(0);
+    })();
+  </script>
+</body>
+</html>
